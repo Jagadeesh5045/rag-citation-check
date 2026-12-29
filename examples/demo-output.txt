@@ -1,0 +1,9 @@
+[OK ] supported (score 1.000) The clinic opens at 8am on weekdays.
+      quoted evidence appears verbatim in the cited passage
+[BAD] unsupported (score 0.000) The clinic is open on Sundays.
+      text overlap with cited passage is 0.000, below the 0.35 threshold, and no verbatim quote was found
+[OK ] supported (score 0.904) Python lists are mutable, tuples immutable.
+      text overlap with cited passage is 0.904, at or above the 0.35 threshold (heuristic, review paraphrases)
+[???] no_citation (score 0.000) Parking is free for all visitors.
+      claim has no citation
+Summary: 4 claims, 2 supported, 1 unsupported, 1 without citation.

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-citation-check"
+version = "0.1.0"
+description = "Deterministic citation checking for RAG answers: flag claims whose citations do not point to supporting retrieved text."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Jagadeeswara Rao Padala" }]
+keywords = ["rag", "citation", "evaluation", "llm", "grounding"]
+
+[project.scripts]
+rag-citation-check = "rag_citation_check.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
