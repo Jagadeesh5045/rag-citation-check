@@ -1,0 +1,21 @@
+case_id,quoted_text,citation,cited_passage,cited_passage_note,judge_style_verdict,judge_style_cosine,deterministic_verdict,deterministic_token_overlap,exact_normalised_match,agree
+good-1,authenticate checks the username and password against the user store,fixtures/auth.py:12,"""""""Check username and password against the user store dict.""""""",,SUPPORTED,0.699,SUPPORTED,0.71,False,True
+good-2,rank_chunks sorts chunks by score in descending order,fixtures/retrieval.py:15,"""""""Rank chunks by score in descending order, best first.""""""",,SUPPORTED,0.773,SUPPORTED,0.86,False,True
+good-3,recall_at_k measures the fraction of relevant documents found in the top k,fixtures/eval.py:5,"""""""Fraction of relevant docs found in the top-k retrieved.""""""",,SUPPORTED,0.719,SUPPORTED,0.67,False,True
+good-4,fetch_all executes a query and returns every row,fixtures/db.py:12,"""""""Run a query and return every row as a list of tuples.""""""",,SUPPORTED,0.58,SUPPORTED,0.5,False,True
+good-5,chunk_text splits text into overlapping chunks,fixtures/retrieval.py:5,"""""""Split text into overlapping chunks of roughly size characters.""""""",,SUPPORTED,0.52,SUPPORTED,0.67,False,True
+good-6,hash_password returns the SHA-256 hex digest of a password,fixtures/auth.py:7,"""""""Return the SHA-256 hex digest of a password string.""""""",,SUPPORTED,0.79,SUPPORTED,0.75,False,True
+good-7,make_session_token builds a readable session token for a logged-in user,fixtures/auth.py:20,"""""""Build a readable session token for a logged-in user.""""""",,SUPPORTED,0.802,SUPPORTED,0.78,False,True
+good-8,connect opens a SQLite connection to the given path,fixtures/db.py:7,"""""""Open a SQLite connection to the given path.""""""",,SUPPORTED,0.791,SUPPORTED,0.67,False,True
+wrong-line-1,authenticate checks the username and password against the user store,fixtures/auth.py:6,def hash_password(password):,,UNSUPPORTED,0.273,UNSUPPORTED,0.14,False,True
+wrong-line-2,the connect helper opens a SQLite database connection,fixtures/eval.py:5,"""""""Fraction of relevant docs found in the top-k retrieved.""""""",,UNSUPPORTED,0.0,UNSUPPORTED,0.0,False,True
+borderline-1,chunks are ranked by score with the best first,fixtures/retrieval.py:16,"ranked = sorted(zip(chunks, scores), key=lambda pair: pair[1], reverse=True)",,UNSUPPORTED,0.174,UNSUPPORTED,0.4,False,True
+borderline-2,session tokens embed the username between fixed markers,fixtures/auth.py:21,"return ""session-"" + username + ""-active""",,SUPPORTED,0.658,UNSUPPORTED,0.33,False,False
+borderline-3,fused ranking uses reciprocal rank fusion with k equals 60,fixtures/retrieval.py:25,"fused[doc_id] = fused.get(doc_id, 0.0) + 1.0 / (k + rank)",,UNSUPPORTED,0.266,UNSUPPORTED,0.33,False,True
+borderline-4,sorting is done in reverse for descending rank,fixtures/retrieval.py:16,"ranked = sorted(zip(chunks, scores), key=lambda pair: pair[1], reverse=True)",,UNSUPPORTED,0.154,UNSUPPORTED,0.2,False,True
+borderline-5,"the session token concatenates a prefix, the username, and a suffix",fixtures/auth.py:21,"return ""session-"" + username + ""-active""",,SUPPORTED,0.533,UNSUPPORTED,0.33,False,False
+borderline-6,passwords are encoded to UTF-8 before hashing,fixtures/auth.py:8,"return hashlib.sha256(password.encode(""utf-8"")).hexdigest()",,SUPPORTED,0.528,UNSUPPORTED,0.4,False,False
+hallucinated-file,the cache layer stores embeddings in Redis,fixtures/cache.py:3,,cited file does not exist,MALFORMED,,MALFORMED,,False,True
+malformed-citation,authenticate checks credentials,fixtures/auth.py,,"malformed citation, no line number",MALFORMED,,MALFORMED,,False,True
+line-out-of-range,recall is computed over the full retrieved list,fixtures/eval.py:99,,"line 99 out of range, file has 15 lines",UNSUPPORTED,,UNSUPPORTED,,False,True
+empty-claim,,fixtures/auth.py:11,"def authenticate(username, password, user_store):",,UNSUPPORTED,,UNSUPPORTED,,False,True
